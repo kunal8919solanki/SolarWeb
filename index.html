@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="description" content="SolarWeb — an interactive 3D journey through our Solar System." />
+  <title>SolarWeb — Explore the Solar System</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="SolarWeb home">
+      <span class="brand-mark">S</span><span>SOLAR<span class="brand-light">WEB</span></span>
+    </a>
+    <nav class="top-nav">
+      <a class="active" href="#explore">Explore</a>
+      <a href="#mission">The mission</a>
+    </nav>
+    <div class="top-right"><span class="live-dot"></span><span>3D SOLAR SYSTEM</span><button id="soundBtn" class="icon-btn" aria-label="Toggle ambient sound" title="Ambient sound is not enabled">♫</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="explore">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR COSMIC ADDRESS</div>
+        <h1>One star.<br><em>Eight worlds.</em><br>Endless wonder.</h1>
+        <p class="hero-description">Travel through our Solar System in an interactive 3D experience. Select a world, discover its secrets, and see what makes it extraordinary.</p>
+        <a class="primary-btn" href="#universe">Explore the system <span>↗</span></a>
+      </div>
+      <div class="hero-orbit-art" aria-hidden="true">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <div class="hero-sun"></div><div class="hero-planet p-earth"></div><div class="hero-planet p-saturn"></div>
+        <div class="hero-star s1"></div><div class="hero-star s2"></div><div class="hero-star s3"></div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO TRAVEL</span><span class="scroll-line"></span><span>01 / 03</span></div>
+    </section>
+
+    <section class="universe-section" id="universe">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE NEIGHBOURHOOD</div><h2>Our Solar System<span class="accent">.</span></h2></div>
+        <div class="section-note">A living map of our cosmic home.<br>Choose a planet to begin exploring.</div>
+      </div>
+
+      <div class="space-stage">
+        <div id="scene" class="scene" aria-label="Interactive 3D solar system"></div>
+        <div class="scene-vignette"></div>
+        <div class="scene-top-label"><span class="live-dot"></span> LIVE 3D MODEL <span class="label-divider">/</span> NOT TO SCALE</div>
+        <div class="scene-help">DRAG TO ROTATE <span>·</span> SCROLL TO ZOOM <span>·</span> SELECT A PLANET</div>
+        <div class="scene-controls">
+          <button id="playPause" class="round-control" title="Pause or resume orbit animation">Ⅱ</button>
+          <button id="resetView" class="round-control" title="Reset camera">⌖</button>
+          <button id="scaleToggle" class="round-control text-control" title="Toggle orbital spacing">DISTANCE</button>
+        </div>
+        <div class="planet-picker" id="planetPicker" aria-label="Select a planet"></div>
+        <div class="loading" id="loading"><div class="loader"></div><span>PREPARING YOUR JOURNEY</span></div>
+      </div>
+
+      <div class="planet-info" id="planetInfo">
+        <div class="info-main">
+          <div class="info-kicker"><span id="planetIndex">01</span> / SOLAR BODY</div>
+          <h3 id="planetName">Earth</h3>
+          <p id="planetSummary">Our pale blue dot, and the only world known to host life.</p>
+          <div class="info-actions"><button id="focusBtn" class="outline-btn">FOCUS PLANET <span>↗</span></button><button id="cutawayBtn" class="text-btn">VIEW INTERIOR <span>＋</span></button></div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+
+      <div class="detail-drawer" id="detailDrawer" aria-hidden="true">
+        <button id="closeDrawer" class="drawer-close" aria-label="Close details">×</button>
+        <div class="drawer-tag">PLANETARY INTERIOR / CONCEPTUAL CUTAWAY</div>
+        <h3 id="drawerTitle">Inside Earth</h3>
+        <p id="drawerIntro">A journey from the outer crust to the dense centre.</p>
+        <div class="cutaway-layout">
+          <div class="cutaway-graphic" id="cutawayGraphic"><div class="cut-layer layer-crust"></div><div class="cut-layer layer-mantle"></div><div class="cut-layer layer-core"></div><div class="cut-layer layer-inner"></div><div class="cut-label label-crust">CRUST</div><div class="cut-label label-mantle">MANTLE</div><div class="cut-label label-core">CORE</div></div>
+          <div class="layer-list" id="layerList"></div>
+        </div>
+        <p class="disclaimer">Interior structures are simplified educational illustrations; sizes and layer boundaries are not to scale.</p>
+      </div>
+    </section>
+
+    <section class="mission-section" id="mission">
+      <div class="mission-number">08 <span>WORLDS</span></div>
+      <div class="mission-copy"><div class="eyebrow"><span class="eyebrow-line"></span> KEEP LOOKING UP</div><h2>Space is not<br>a distant place.<br><em>It's our story.</em></h2><p>Every planet is a different experiment in nature — from the crushing clouds of Venus to the frozen winds of Neptune. There is always more to discover.</p></div>
+      <div class="mission-orb"></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">S</span><span>SOLAR<span class="brand-light">WEB</span></span></a><span>MADE FOR THE CURIOUS.</span><span>© SOLARWEB 2026</span></footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
